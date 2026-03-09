@@ -1,36 +1,36 @@
-\# tpmr-lab2-task4 - Software Data Processing
+# tpmr-lab2-task4 - Software Data Processing
 
 
 
-\## Overview
+## Overview
 
 Данный проект реализует обработку данных о программном обеспечении в рамках лабораторной работы №2. Программа демонстрирует полный цикл работы с файлами: создание, чтение, обработка и запись данных, следуя модели KIC (Kernel-Interface-Client).
 
 
 
-\### Ключевые возможности:
+### Ключевые возможности:
 
-\- 📁 Создание файла с тестовыми данными о ПО
+- 📁 Создание файла с тестовыми данными о ПО
 
-\- 📖 Чтение структурированных данных из CSV-файла
+- 📖 Чтение структурированных данных из CSV-файла
 
-\- 🔍 Фильтрация записей по заданному условию
+- 🔍 Фильтрация записей по заданному условию
 
-\- 💾 Сохранение результатов в новый файл
+- 💾 Сохранение результатов в новый файл
 
-\- 📊 Вывод данных в табличном формате
+- 📊 Вывод данных в табличном формате
 
 
 
-\## Author
+## Author
 
-\*\*Студент:\*\* Тюшко Вадим  
+**Студент:** Тюшко Вадим  
 
-\*\*Группа:\*\* 12  
+**Группа:** 12  
 
-\*\*Вариант:\*\* 22  
+**Вариант:** 22  
 
-\*\*Дата:\*\* 9 марта 2026
+**Дата:** 9 марта 2026
 
 
 
@@ -38,25 +38,25 @@
 
 
 
-\## Task Description (Вариант 22)
+## Task Description (Вариант 22)
 
 
 
-\### Структура SOFTWARE
+### Структура SOFTWARE
 
 ```c
 
 typedef struct {
 
-&nbsp;   char name\[50];           // название программы
+&nbsp;   char name[50];           // название программы
 
-&nbsp;   char company\[50];        // компания-производитель
+&nbsp;   char company[50];        // компания-производитель
 
-&nbsp;   int release\_year;        // год выпуска
+&nbsp;   int release_year;        // год выпуска
 
 &nbsp;   float version;           // версия
 
-&nbsp;   int support\_period;      // период поддержки (лет)
+&nbsp;   int support_period;      // период поддержки (лет)
 
 &nbsp;   float price;             // цена (руб)
 
@@ -66,13 +66,13 @@ typedef struct {
 
 
 
-\### Условие фильтрации
+### Условие фильтрации
 
-> Вывести данные о программном обеспечении, которое \*\*дороже 200 рублей\*\* и \*\*период поддержки которого более 3 лет\*\*.
+> Вывести данные о программном обеспечении, которое **дороже 200 рублей** и **период поддержки которого более 3 лет**.
 
 
 
-`price > 200 AND support\_period > 3`
+`price > 200 AND support_period > 3`
 
 
 
@@ -80,7 +80,7 @@ typedef struct {
 
 
 
-\## Project Structure (KIC Model)
+## Project Structure (KIC Model)
 
 
 
@@ -96,11 +96,11 @@ tpmr-lab2-task4/
 
 │   ├── core/                        # ЯДРО
 
-│   │   └── software\_processor.c     # Логика фильтрации и обработки
+│   │   └── software_processor.c     # Логика фильтрации и обработки
 
 │   ├── io/                          # ВВОД-ВЫВОД
 
-│   │   └── software\_file\_io.c       # Работа с файлами
+│   │   └── software_file_io.c       # Работа с файлами
 
 │   └── app/                          # КЛИЕНТ
 
@@ -108,9 +108,9 @@ tpmr-lab2-task4/
 
 ├── data/                             # Директория для файлов данных
 
-│   ├── software\_input.txt             # Входной файл (создаётся автоматически)
+│   ├── software_input.txt             # Входной файл (создаётся автоматически)
 
-│   └── software\_output.txt            # Выходной файл (с результатами)
+│   └── software_output.txt            # Выходной файл (с результатами)
 
 ├── docs/                              # Документация
 
@@ -134,7 +134,7 @@ tpmr-lab2-task4/
 
 
 
-\## KIC Model Description
+## KIC Model Description
 
 
 
@@ -142,13 +142,13 @@ tpmr-lab2-task4/
 
 |-----------|------------|-------|---------|
 
-| \*\*Interface\*\* | Объявление типов и прототипов | `software.h` | Определение структуры, константы, прототипы |
+| **Interface** | Объявление типов и прототипов | `software.h` | Определение структуры, константы, прототипы |
 
-| \*\*Kernel\*\* | Бизнес-логика приложения | `software\_processor.c` | `initSoftware()`, `printSoftware()`, `filterSoftware()`, `isExpensiveAndLongSupport()` |
+| **Kernel** | Бизнес-логика приложения | `software_processor.c` | `initSoftware()`, `printSoftware()`, `filterSoftware()`, `isExpensiveAndLongSupport()` |
 
-| \*\*IO\*\* | Операции ввода-вывода | `software\_file\_io.c` | `readSoftwareFromFile()`, `writeSoftwareToFile()`, `createSampleSoftwareFile()` |
+| **IO** | Операции ввода-вывода | `software_file_io.c` | `readSoftwareFromFile()`, `writeSoftwareToFile()`, `createSampleSoftwareFile()` |
 
-| \*\*Client\*\* | Пользовательский интерфейс | `main.c` | `main()` - координация всех компонентов |
+| **Client** | Пользовательский интерфейс | `main.c` | `main()` - координация всех компонентов |
 
 
 
@@ -156,11 +156,11 @@ tpmr-lab2-task4/
 
 
 
-\## Data Format
+## Data Format
 
 
 
-\### Входной файл (CSV format)
+### Входной файл (CSV format)
 
 ```
 
@@ -176,7 +176,7 @@ WinRAR,Rarlab,2021,6.1,5,250
 
 
 
-\### Выходной файл (такой же формат)
+### Выходной файл (такой же формат)
 
 ```
 
@@ -196,7 +196,7 @@ WinRAR,Rarlab,2021,6.1,5,250.00
 
 
 
-\## Sample Data
+## Sample Data
 
 
 
@@ -226,7 +226,7 @@ WinRAR,Rarlab,2021,6.1,5,250.00
 
 
 
-\*\*Итого:\*\* 5 из 10 записей удовлетворяют условию
+**Итого:** 5 из 10 записей удовлетворяют условию
 
 
 
@@ -234,15 +234,15 @@ WinRAR,Rarlab,2021,6.1,5,250.00
 
 
 
-\## Usage
+## Usage
 
 
 
-\### Quick Start
+### Quick Start
 
 ```bash
 
-\# Клонирование репозитория
+# Клонирование репозитория
 
 git clone https://github.com/VadimTTT/tpmr-lab2-task4.git
 
@@ -250,15 +250,15 @@ cd tpmr-lab2-task4
 
 
 
-\# Компиляция и запуск
+# Компиляция и запуск
 
-make clean \&\& make \&\& make run
+make clean && make && make run
 
 ```
 
 
 
-\### Makefile Commands
+### Makefile Commands
 
 
 
@@ -276,17 +276,17 @@ make clean \&\& make \&\& make run
 
 
 
-\### Manual Compilation
+### Manual Compilation
 
 ```bash
 
-\# Компиляция всех файлов
+# Компиляция всех файлов
 
-gcc -o program src/app/main.c src/core/software\_processor.c src/io/software\_file\_io.c -I./src/include -Wall -Wextra -std=c99
+gcc -o program src/app/main.c src/core/software_processor.c src/io/software_file_io.c -I./src/include -Wall -Wextra -std=c99
 
 
 
-\# Запуск
+# Запуск
 
 ./program
 
@@ -298,7 +298,7 @@ gcc -o program src/app/main.c src/core/software\_processor.c src/io/software\_fi
 
 
 
-\## Expected Output
+## Expected Output
 
 
 
@@ -322,13 +322,13 @@ KIC Model: Interface/Kernel/IO/Client
 
 📁 Step 1: Creating sample software data file...
 
-✅ Создан файл data/software\_input.txt с 10 записями о ПО
+✅ Создан файл data/software_input.txt с 10 записями о ПО
 
 
 
 📖 Step 2: Reading software data from file...
 
-✅ Прочитано 10 записей из файла data/software\_input.txt
+✅ Прочитано 10 записей из файла data/software_input.txt
 
 
 
@@ -392,7 +392,7 @@ KIC Model: Interface/Kernel/IO/Client
 
 💾 Step 4: Saving results to file...
 
-✅ Записано 5 записей в файл data/software\_output.txt
+✅ Записано 5 записей в файл data/software_output.txt
 
 
 
@@ -400,7 +400,7 @@ KIC Model: Interface/Kernel/IO/Client
 
 
 
---- INPUT FILE (data/software\_input.txt) ---
+--- INPUT FILE (data/software_input.txt) ---
 
 Name,Company,Year,Version,Support,Price
 
@@ -426,7 +426,7 @@ PyCharm,JetBrains,2023,2023.2,4,500
 
 
 
---- OUTPUT FILE (data/software\_output.txt) ---
+--- OUTPUT FILE (data/software_output.txt) ---
 
 Name,Company,Year,Version,Support,Price
 
@@ -456,7 +456,7 @@ PyCharm,JetBrains,2023,2023.2,4,500.00
 
 
 
-\## GitHub Actions
+## GitHub Actions
 
 
 
@@ -464,61 +464,27 @@ PyCharm,JetBrains,2023,2023.2,4,500.00
 
 
 
-\### Workflow: `.github/workflows/ci.yml`
+### Workflow: `.github/workflows/ci.yml`
 
 
 
-\*\*Что происходит при каждом пуше:\*\*
+**Что происходит при каждом пуше:**
 
-1\. ✅ Checkout репозитория
+1. ✅ Checkout репозитория
 
-2\. ✅ Установка зависимостей (gcc, make)
+2. ✅ Установка зависимостей (gcc, make)
 
-3\. ✅ Компиляция через Makefile
+3. ✅ Компиляция через Makefile
 
-4\. ✅ Запуск программы
+4. ✅ Запуск программы
 
-5\. ✅ Вывод содержимого файлов
+5. ✅ Вывод содержимого файлов
 
-6\. ✅ Очистка временных файлов
-
-
-
-\*\*Статус:\*\* \[!\[C Build and Test](https://github.com/VadimTTT/tpmr-lab2-task4/actions/workflows/ci.yml/badge.svg)](https://github.com/VadimTTT/tpmr-lab2-task4/actions/workflows/ci.yml)
+6. ✅ Очистка временных файлов
 
 
 
----
-
-
-
-\## Test Report
-
-
-
-Подробный отчёт о тестировании находится в файле \[`docs/test-report.md`](docs/test-report.md).
-
-
-
-\### Пройденные тесты:
-
-\- ✅ T1: File Creation
-
-\- ✅ T2: Reading from File
-
-\- ✅ T3: Filter Condition Logic
-
-\- ✅ T4: Filter Functionality
-
-\- ✅ T5: Writing to File
-
-\- ✅ T6: Complete Program Execution
-
-\- ✅ T7: GitHub Actions CI/CD
-
-
-
-\*\*Success Rate:\*\* 100% (7/7 тестов)
+**Статус:** [![C Build and Test](https://github.com/VadimTTT/tpmr-lab2-task4/actions/workflows/ci.yml/badge.svg)](https://github.com/VadimTTT/tpmr-lab2-task4/actions/workflows/ci.yml)
 
 
 
@@ -526,7 +492,41 @@ PyCharm,JetBrains,2023,2023.2,4,500.00
 
 
 
-\## Coding Standards
+## Test Report
+
+
+
+Подробный отчёт о тестировании находится в файле [`docs/test-report.md`](docs/test-report.md).
+
+
+
+### Пройденные тесты:
+
+- ✅ T1: File Creation
+
+- ✅ T2: Reading from File
+
+- ✅ T3: Filter Condition Logic
+
+- ✅ T4: Filter Functionality
+
+- ✅ T5: Writing to File
+
+- ✅ T6: Complete Program Execution
+
+- ✅ T7: GitHub Actions CI/CD
+
+
+
+**Success Rate:** 100% (7/7 тестов)
+
+
+
+---
+
+
+
+## Coding Standards
 
 
 
@@ -540,13 +540,13 @@ PyCharm,JetBrains,2023,2023.2,4,500.00
 
 | Имена функций с маленькой буквы | `filterSoftware()`, `readSoftwareFromFile()` |
 
-| Константы ЗАГЛАВНЫМИ | `MAX\_SOFT`, `NAME\_LEN` |
+| Константы ЗАГЛАВНЫМИ | `MAX_SOFT`, `NAME_LEN` |
 
 | Отступы 4 пробела | Везде в коде |
 
-| Комментарии к функциям | `/\*\* ... \*/` |
+| Комментарии к функциям | `/** ... */` |
 
-| Защита от повторного включения | `#ifndef SOFTWARE\_H` |
+| Защита от повторного включения | `#ifndef SOFTWARE_H` |
 
 
 
@@ -554,7 +554,7 @@ PyCharm,JetBrains,2023,2023.2,4,500.00
 
 
 
-\## Submodule Integration
+## Submodule Integration
 
 
 
@@ -564,13 +564,13 @@ PyCharm,JetBrains,2023,2023.2,4,500.00
 
 ```bash
 
-\# Добавление submodule
+# Добавление submodule
 
 git submodule add https://github.com/VadimTTT/tpmr-lab2-task4.git
 
 
 
-\# Обновление submodule
+# Обновление submodule
 
 git submodule update --remote
 
@@ -578,11 +578,11 @@ git submodule update --remote
 
 
 
-\### Файл `.gitmodules`:
+### Файл `.gitmodules`:
 
 ```
 
-\[submodule "tpmr-lab2-task4"]
+[submodule "tpmr-lab2-task4"]
 
 &nbsp;   path = tpmr-lab2-task4
 
@@ -596,7 +596,7 @@ git submodule update --remote
 
 
 
-\## Requirements Checklist
+## Requirements Checklist
 
 
 
@@ -626,33 +626,17 @@ git submodule update --remote
 
 
 
-\## Dependencies
+## Dependencies
 
 
 
-\- \*\*GCC\*\* (GNU Compiler Collection)
+- **GCC** (GNU Compiler Collection)
 
-\- \*\*Make\*\* (build automation)
+- **Make** (build automation)
 
-\- \*\*Git\*\* (version control)
+- **Git** (version control)
 
-\- \*\*GitHub Actions\*\* (CI/CD)
-
-
-
----
-
-
-
-\## Links
-
-
-
-\- \[Репозиторий на GitHub](https://github.com/VadimTTT/tpmr-lab2-task4)
-
-\- \[Репозиторий задания 3 (TRAIN)](https://github.com/VadimTTT/tpmp-lab2-task3)
-
-\- \[Основной репозиторий лабораторной работы](https://github.com/fpmi-tpmp2026/tpmp-gr12a-lab2-VadimTTT)
+- **GitHub Actions** (CI/CD)
 
 
 
@@ -660,7 +644,23 @@ git submodule update --remote
 
 
 
-\## License
+## Links
+
+
+
+- [Репозиторий на GitHub](https://github.com/VadimTTT/tpmr-lab2-task4)
+
+- [Репозиторий задания 3 (TRAIN)](https://github.com/VadimTTT/tpmp-lab2-task3)
+
+- [Основной репозиторий лабораторной работы](https://github.com/fpmi-tpmp2026/tpmp-gr12a-lab2-VadimTTT)
+
+
+
+---
+
+
+
+## License
 
 
 
@@ -672,7 +672,7 @@ MIT License
 
 
 
-\## Version History
+## Version History
 
 
 
@@ -688,9 +688,9 @@ MIT License
 
 
 
-\*\*Author:\*\* Vadim Tyushko  
+**Author:** Vadim Tyushko  
 
-\*\*Group:\*\* 12  
+**Group:** 12  
 
-\*\*Last Updated:\*\* March 9, 2026
+**Last Updated:** March 9, 2026
 
