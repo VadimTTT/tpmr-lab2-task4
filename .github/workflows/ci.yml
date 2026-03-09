@@ -1,0 +1,49 @@
+name: C Build and Test
+
+on:
+  push:
+    branches: [ main, master, development ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+    
+    - name: Install dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y gcc make
+    
+    - name: Show directory structure
+      run: |
+        pwd
+        ls -la
+        ls -la src/ || true
+    
+    - name: Build with Make
+      run: make
+    
+    - name: Run the program
+      run: |
+        if [ -f ./program ]; then
+          chmod +x ./program
+          ./program
+        else
+          echo "Program not found"
+          exit 1
+        fi
+    
+    - name: Show output files
+      run: |
+        echo "=== Input file ==="
+        cat data/input.txt || true
+        echo "=== Output file ==="
+        cat data/output.txt || true
+    
+    - name: Clean build
+      run: make clean
