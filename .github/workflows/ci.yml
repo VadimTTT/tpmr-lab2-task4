@@ -30,20 +30,15 @@ jobs:
     
     - name: Run the program
       run: |
-        if [ -f ./program ]; then
-          chmod +x ./program
-          ./program
-        else
-          echo "Program not found"
-          exit 1
-        fi
+        chmod +x ./program
+        ./program
     
     - name: Show output files
       run: |
         echo "=== Input file ==="
-        cat data/input.txt || true
+        cat data/software_input.txt || true
         echo "=== Output file ==="
-        cat data/output.txt || true
+        cat data/software_output.txt || true
     
     - name: Clean build
       run: make clean

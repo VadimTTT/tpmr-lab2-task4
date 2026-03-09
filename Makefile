@@ -4,11 +4,9 @@ TARGET = program
 SRCDIR = src
 OBJDIR = obj
 
-# Исходные файлы
 SOURCES = $(wildcard $(SRCDIR)/app/*.c) \
           $(wildcard $(SRCDIR)/core/*.c) \
           $(wildcard $(SRCDIR)/io/*.c)
-
 OBJECTS = $(SOURCES:$(SRCDIR)/%.c=$(OBJDIR)/%.o)
 
 all: $(TARGET)
@@ -18,6 +16,7 @@ $(TARGET): $(OBJECTS)
 	@echo "✅ Build complete: $(TARGET)"
 
 $(OBJDIR)/%.o: $(SRCDIR)/%.c | $(OBJDIR)
+	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -c $< -o $@
 	@echo "🔨 Compiled: $<"
 
@@ -32,4 +31,6 @@ clean:
 	rm -rf $(OBJDIR) $(TARGET)
 	@echo "🧹 Clean complete"
 
-.PHONY: all run clean
+rebuild: clean all
+
+.PHONY: all run clean rebuild
